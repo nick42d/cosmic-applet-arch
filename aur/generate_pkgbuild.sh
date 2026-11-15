@@ -44,12 +44,14 @@ options=('!lto')
 
 prepare() {
   cd cosmic-applet-arch
+  export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked
   sed 's/lto = "fat"/lto = "thin"/' -i Cargo.toml
 }
 
 build() {
   cd cosmic-applet-arch
+  export RUSTUP_TOOLCHAIN=stable
   RUSTFLAGS+=" -C link-arg=-fuse-ld=mold"
   just build-release --frozen
 }
